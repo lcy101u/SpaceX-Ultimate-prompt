@@ -46,6 +46,25 @@
 
 出處：改編自 pstack 的 [`reframe`](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) 與 [`sharpen`](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md)。
 
+#### 可以先學的詞
+
+詞單出自[這則推文](https://x.com/poteto/status/2128224903812006072)，解釋和範例是本專案寫的。
+
+| 術語 | 意思 | 可以這樣要求 |
+|---|---|---|
+| coyote time（土狼時間） | 遊戲角色離開平台邊緣後，短時間內仍然可以起跳 | 「跳躍加上 100 毫秒的 coyote time。」 |
+| hitstop（打擊停頓） | 擊中的瞬間讓畫面停住幾格，讓打擊更有份量 | 「只在重攻擊加上 hitstop。」 |
+| impact frame（衝擊格） | 擊中當下插入一兩格誇張、高對比的畫面 | 「最後一擊加上 impact frame。」 |
+| perceived latency（感知延遲） | 等待「感覺」有多久，而不是實際有多久 | 「降低搜尋的 perceived latency，查詢本身一樣久也沒關係。」 |
+| optimistic UI（樂觀更新介面） | 不等伺服器確認就先顯示結果，失敗再還原 | 「按讚改用 optimistic UI，出錯時還原。」 |
+| graceful degradation（優雅降級） | 某個部分故障時，其餘部分以較少的功能繼續運作 | 「推薦服務掛掉時要能 graceful degradation，改顯示固定清單。」 |
+| progressive disclosure（漸進式揭露） | 先顯示基本內容，需要時再展開細節 | 「進階設定改用 progressive disclosure。」 |
+| information scent（資訊氣味） | 連結文字等線索，讓人判斷這條路能不能找到想要的東西 | 「從 information scent 的角度檢查導覽列的文字。」 |
+| liveness（活性） | 保證好的事情最終會發生 | 「檢查 liveness：每個已接受的工作最終都會完成或失敗。」 |
+| deadlock freedom（無死結） | 任何一組工作都不會卡在彼此互相等待的狀態 | 「證明這些鎖符合 deadlock freedom，不然就給我發生死結的路徑。」 |
+| linearizability（線性一致性） | 對共享資料的每個操作，看起來都在開始與結束之間的某一瞬間生效，所以寫入完成後，之後的讀取一定會看到這個值或更新的值 | 「這個快取的讀取符合 linearizability 嗎？找出反例。」 |
+| vacuously true（空泛為真） | 只因為沒有東西可以檢查，所以才成立 | 「確認這個測試不是 vacuously true：讓我看它失敗一次。」 |
+
 ### 2. 先複述給我聽
 
 **適合：** 背景又長又亂，或是要交出一件你從沒寫成文字的例行工作。<br>
@@ -236,9 +255,9 @@
 
 1. **要求得比合理範圍更多。** "[your prompts should feel a little delusional](https://x.com/poteto/status/2126754224843473374)"：提示詞應該帶點不切實際。目標越大，檢查也要一樣強。
 2. **開始之前，先讓 agent 複述目標。** "[restate in your own words what you think my goals are](https://x.com/poteto/status/2104744961904394699)"：用你自己的話複述你認為我的目標是什麼。還沒動工時，修正誤會的代價最低。
-3. **別預設要求最小改動。** "[what seems like a harmless bandaid may lead to that pattern being copied by the next agent](https://x.com/poteto/status/2121646643124809848)"：看似無害的 OK 繃，可能會被下一個 agent 照抄。
+3. **別預設要求最小改動。** "[what seems like a harmless bandaid may lead to that pattern being copied by the next agent](https://x.com/poteto/status/2121646643124809848)"：看似無害的 OK 繃，可能會被下一個 agent 照抄。以前的人手動打補丁，是因為很少有時間好好做。"[agents change this calculus](https://x.com/poteto/status/2121646643124809848)"：agent 改變了這筆帳，所以有時值得直接修根本原因，即使改動比較大。
 4. **要求證據。** 加上 "[be empirical](https://x.com/poteto/status/2127183911050690606)"，就是要 agent 實際去查，而不是用猜的。
-5. **多學詞彙。** "[you can only ask for what you can imagine](https://x.com/poteto/status/2128224903812006072)"：你只能要求你想像得到的東西。把話寫清楚也一樣重要："[the terminal skill was english composition](https://x.com/poteto/status/2097580035930751417)"，原來最終極的技能是英文寫作。
+5. **多學詞彙。** "[you can only ask for what you can imagine](https://x.com/poteto/status/2128224903812006072)"：你只能要求你想像得到的東西。第 1 套下方有[十二個可以先學的詞](#可以先學的詞)。把話寫清楚也一樣重要："[the terminal skill was english composition](https://x.com/poteto/status/2097580035930751417)"，原來最終極的技能是英文寫作；"[the only thing left between you and what you want is whether you can form a clear thought and put it into words](https://x.com/poteto/status/2097580035930751417)"，你和目標之間，只差能不能想清楚，並用文字表達出來。
 6. **把指示當成成本。** 程式碼庫裡的非結構化文字 "[can hurt model performance](https://x.com/poteto/status/2128593148456898836)"（可能拉低模型表現），所以要測試你的文字有沒有幫助。
 7. **從零開始。** "[just prompt and observe the failure modes](https://x.com/poteto/status/2065261102888575028)"：直接下提示詞，觀察它怎麼失敗。同樣的失敗重複出現時，再寫成 skill；更好的做法是用 lint 規則或程式結構，讓它不可能發生。
 8. **輔助工具會越來越少。** Lauren 說 pstack 是 "[a disappearing plugin](https://x.com/poteto/status/2129623012693725272)"（一個正在消失的外掛），並建議投資在 "[your codebase, static analysis, verification](https://x.com/poteto/status/2129624509712138361)"（程式碼庫、靜態分析、驗證）。

@@ -44,6 +44,25 @@ Don't start building yet.
 
 Source: adapted from the pstack skills [`reframe`](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) and [`sharpen`](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md).
 
+#### Words to start with
+
+The list is from [this post](https://x.com/poteto/status/2128224903812006072). The explanations and example requests are ours.
+
+| Term | What it means | What you can ask for |
+|---|---|---|
+| coyote time | A short grace period in which a game character can still jump after leaving a ledge | "Add 100 ms of coyote time to the jump." |
+| hitstop | Freezing the action for a few frames when a hit lands, so it feels heavy | "Add hitstop to heavy attacks only." |
+| impact frame | A frame or two of exaggerated, high-contrast art at the moment of a hit | "Add an impact frame to the final blow." |
+| perceived latency | How long a wait feels, as opposed to how long it is | "Cut the perceived latency of search, even if the query takes just as long." |
+| optimistic UI | Showing the result before the server confirms it, and undoing it on failure | "Use optimistic UI for likes, and roll back on error." |
+| graceful degradation | When one part fails, the rest keeps working with less | "If recommendations are down, degrade gracefully to a static list." |
+| progressive disclosure | Showing the basics first and the details on demand | "Use progressive disclosure for the advanced settings." |
+| information scent | Cues, such as link text, that tell people whether a path leads to what they want | "Review the navigation labels for information scent." |
+| liveness | A guarantee that something good eventually happens | "Check liveness: every accepted job eventually finishes or fails." |
+| deadlock freedom | No group of tasks can ever get stuck, each waiting on another in the group | "Show deadlock freedom for these locks, or give me the path to a deadlock." |
+| linearizability | Each operation on shared data appears to take effect at one instant between its start and end, so once a write finishes, later reads see it or a newer value | "Does this cache keep reads linearizable? Find a counterexample." |
+| vacuously true | True only because there was nothing to check | "Make sure this test isn't vacuously true: show it failing once." |
+
 ### 2. Say it back to me
 
 **Use when** the background is long or messy, or you're handing over a routine you've never written down.<br>
@@ -232,9 +251,9 @@ Source: adapted from the pstack skill [`correct`](https://github.com/cursor/plug
 
 1. **Ask for more than feels reasonable.** "[your prompts should feel a little delusional](https://x.com/poteto/status/2126754224843473374)". A big goal needs a check just as strong.
 2. **Have the agent restate the goal before it starts.** "[restate in your own words what you think my goals are](https://x.com/poteto/status/2104744961904394699)". A misunderstanding is cheapest to fix before any work is done.
-3. **Don't ask for the smallest change by default.** "[what seems like a harmless bandaid may lead to that pattern being copied by the next agent](https://x.com/poteto/status/2121646643124809848)".
+3. **Don't ask for the smallest change by default.** "[what seems like a harmless bandaid may lead to that pattern being copied by the next agent](https://x.com/poteto/status/2121646643124809848)". People wrote quick patches by hand because they rarely had time to do it properly. "[agents change this calculus](https://x.com/poteto/status/2121646643124809848)", so sometimes the root cause is worth fixing even if the change is more invasive.
 4. **Ask for evidence.** Adding "[be empirical](https://x.com/poteto/status/2127183911050690606)" asks the agent to go and look instead of guessing.
-5. **Learn the words.** "[you can only ask for what you can imagine](https://x.com/poteto/status/2128224903812006072)". Clear writing matters for the same reason: "[the terminal skill was english composition](https://x.com/poteto/status/2097580035930751417)".
+5. **Learn the words.** "[you can only ask for what you can imagine](https://x.com/poteto/status/2128224903812006072)". There are [twelve to start with](#words-to-start-with) under prompt 1. Clear writing matters for the same reason: "[the terminal skill was english composition](https://x.com/poteto/status/2097580035930751417)", and "[the only thing left between you and what you want is whether you can form a clear thought and put it into words](https://x.com/poteto/status/2097580035930751417)".
 6. **Treat instructions as a cost.** Unstructured text in a codebase "[can hurt model performance](https://x.com/poteto/status/2128593148456898836)", so test whether yours helps.
 7. **Start with nothing.** "[just prompt and observe the failure modes](https://x.com/poteto/status/2065261102888575028)". When one repeats, write it down as a skill or, better, make it impossible with a lint rule or code structure.
 8. **Expect the scaffolding to shrink.** Lauren calls pstack "[a disappearing plugin](https://x.com/poteto/status/2129623012693725272)", and recommends investing in "[your codebase, static analysis, verification](https://x.com/poteto/status/2129624509712138361)".
